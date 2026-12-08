@@ -1,21 +1,32 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     padding: 0;
     background-color: #f7f1e8;
     color: #3e3028;
     font-family: Arial, sans-serif;
+    overflow-x: hidden;
 }
 
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1100px;
+    gap: 20px;
+    width: min(1100px, calc(100% - 40px));
     margin: 20px auto;
     padding: 12px 25px;
     background-color: #ffffff;
     border-radius: 20px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    position: relative;
 }
 
 .logo img {
@@ -26,55 +37,79 @@ body {
 
 .nav {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px;
 }
 
 .nav a {
     text-decoration: none;
-    padding: 10px 15px;
-    font-size: 17px;
+    padding: 10px 12px;
+    font-size: 16px;
     color: #3e3028;
     font-weight: bold;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a:focus {
     color: #c47a36;
 }
 
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px 0;
+    border-radius: 3px;
+    background: #513a2d;
+}
+
 main {
-    max-width: 1100px;
-    width: 90%;
+    width: min(1100px, calc(100% - 40px));
     margin: 30px auto;
 }
 
 section {
+    width: 100%;
     background-color: #ffffff;
-    padding: 50px;
+    padding: clamp(28px, 5vw, 50px);
     margin-bottom: 30px;
     border-radius: 20px;
     text-align: center;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
 }
 
-#home {
+#home,
+.hero {
     background-color: #ead9c5;
-    padding: 80px 50px;
+    padding: clamp(45px, 8vw, 80px) clamp(25px, 5vw, 50px);
 }
 
-#home h1 {
-    font-size: 42px;
+#home h1,
+.hero h1 {
+    font-size: clamp(30px, 5vw, 42px);
     color: #513a2d;
     margin-bottom: 10px;
 }
 
-#home h2 {
+#home h2,
+.hero h2 {
     color: #a66b35;
-    font-size: 25px;
+    font-size: clamp(21px, 3vw, 25px);
 }
 
 section h2 {
     color: #754c32;
-    font-size: 30px;
+    font-size: clamp(24px, 4vw, 30px);
     margin-bottom: 20px;
 }
 
@@ -100,13 +135,17 @@ section a:hover {
     text-decoration: underline;
 }
 
+.button {
+    display: inline-block;
+    margin-top: 8px;
+}
+
 #contact {
     background-color: #efe3d5;
 }
 
 .footer {
     width: 100%;
-    box-sizing: border-box;
     background-color: #513a2d;
     color: #ffffff;
     text-align: center;
@@ -137,8 +176,8 @@ section a:hover {
 }
 
 .menu-card {
-    width: 260px;
-    background-color: #FFF7EA;
+    width: min(260px, 100%);
+    background-color: #fff7ea;
     border-radius: 12px;
     overflow: hidden;
     padding-bottom: 20px;
@@ -151,7 +190,7 @@ section a:hover {
 }
 
 .menu-card h3 {
-    color: #754C32;
+    color: #754c32;
     margin: 15px 10px 8px;
 }
 
@@ -161,7 +200,7 @@ section a:hover {
 }
 
 .menu-card h4 {
-    color: #C97855;
+    color: #c97855;
     font-size: 18px;
 }
 
@@ -174,28 +213,14 @@ section a:hover {
 }
 
 .gallery-container img {
-    width: 30%;
+    width: calc(33.333% - 10px);
     height: 220px;
     object-fit: cover;
     border-radius: 10px;
 }
 
-@media screen and (max-width: 768px) {
-    .gallery-container img {
-        width: 45%;
-        height: 160px;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    .gallery-container img {
-        width: 100%;
-        height: 220px;
-    }
-}
-
 .announcement-card {
-    background-color: #FFF7EA;
+    background-color: #fff7ea;
     padding: 25px;
     margin: 20px auto;
     max-width: 700px;
@@ -204,10 +229,82 @@ section a:hover {
 }
 
 .announcement-card h3 {
-    color: #754C32;
+    color: #754c32;
     margin-top: 0;
 }
 
 .announcement-card p {
     line-height: 1.7;
+}
+
+@media screen and (max-width: 800px) {
+    .header {
+        width: calc(100% - 28px);
+        margin: 14px auto;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+    }
+
+    .logo img {
+        width: 65px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 8px;
+        border-top: 1px solid #eee5dc;
+    }
+
+    .nav.is-open {
+        display: flex;
+    }
+
+    .nav a {
+        padding: 12px 8px;
+        text-align: center;
+    }
+
+    main {
+        width: calc(100% - 28px);
+        margin: 20px auto;
+    }
+
+    section {
+        padding: 32px 22px;
+        margin-bottom: 20px;
+    }
+
+    #home,
+    .hero {
+        padding: 48px 24px;
+    }
+
+    .gallery-container img {
+        width: calc(50% - 8px);
+        height: 170px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .gallery-container img {
+        width: 100%;
+        height: 220px;
+    }
+
+    .menu-card {
+        width: 100%;
+    }
+
+    section p {
+        font-size: 15px;
+    }
 }
